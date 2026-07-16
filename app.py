@@ -25,14 +25,15 @@ pool = None
 
 try:
     pool = SimpleConnectionPool(
-        1,
-        10,
-        host=os.getenv("POSTGRES_HOST"),
-        port=os.getenv("POSTGRES_PORT"),
-        user=os.getenv("POSTGRES_USER"),
-        password=os.getenv("POSTGRES_PASSWORD"),
-        dbname=os.getenv("POSTGRES_DATABASE")
-    )
+    1,
+    10,
+    host=os.getenv("POSTGRES_HOST"),
+    port=os.getenv("POSTGRES_PORT"),
+    user=os.getenv("POSTGRES_USER"),
+    password=os.getenv("POSTGRES_PASSWORD"),
+    dbname=os.getenv("POSTGRES_DATABASE"),
+    sslmode="require"
+)
     print("✅ PostgreSQL Connected Successfully!")
 except Exception as e:
     print(f"⚠️  PostgreSQL connection failed: {e}")
