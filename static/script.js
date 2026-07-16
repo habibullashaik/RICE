@@ -287,17 +287,17 @@ if (loanForm) {
 
         try{
 
-            const response = await fetch("http://127.0.0.1:5000/submit",{
+            const response = await fetch(`${window.location.origin}/submit`, {
 
-                method:"POST",
+    method: "POST",
 
-                headers:{
-                    "Content-Type":"application/json"
-                },
+    headers: {
+        "Content-Type": "application/json"
+    },
 
-                body:JSON.stringify(formData)
+    body: JSON.stringify(formData)
 
-            });
+});
 
             const result = await response.json();
 
