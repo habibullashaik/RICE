@@ -1,0 +1,1233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
+</head>
+<style>
+
+/*==========================
+ GOOGLE FONT
+===========================*/
+/*==============================
+  GLOBAL
+==============================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+:root{
+
+    --gold:#d4af37;
+    --gold-light:#f6d365;
+    --black:#0d0d0d;
+    --card:#181818;
+    --card2:#202020;
+    --text:#ffffff;
+    --gray:#bdbdbd;
+    --border:rgba(255,255,255,.08);
+
+}
+
+body{
+
+    background:#0b0b0b;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:70px 20px;
+
+    overflow-x:hidden;
+
+    position:relative;
+
+}
+
+/*==============================
+BACKGROUND
+==============================*/
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    radial-gradient(circle at top left,#3d2d08 0%,transparent 35%),
+    radial-gradient(circle at bottom right,#3b2502 0%,transparent 35%),
+    linear-gradient(135deg,#090909,#111111,#090909);
+
+    z-index:-5;
+
+}
+
+/* GOLD GLOW */
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:700px;
+    height:700px;
+
+    top:-300px;
+    right:-250px;
+
+    background:var(--gold);
+
+    filter:blur(180px);
+
+    opacity:.08;
+
+    border-radius:50%;
+
+    z-index:-4;
+
+}
+
+/*==============================
+FLOATING GOLD LIGHTS
+==============================*/
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-3;
+
+}
+
+.blob{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(120px);
+
+    opacity:.08;
+
+    animation:float 22s linear infinite;
+
+}
+
+.blob1{
+
+    width:420px;
+    height:420px;
+
+    background:#d4af37;
+
+    top:-120px;
+    left:-100px;
+
+}
+
+.blob2{
+
+    width:350px;
+    height:350px;
+
+    background:#ffdf7a;
+
+    right:-80px;
+    bottom:-60px;
+
+    animation-duration:28s;
+
+}
+
+.blob3{
+
+    width:260px;
+    height:260px;
+
+    background:#b98b18;
+
+    left:45%;
+    top:40%;
+
+    animation-duration:35s;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:
+translate(0,0)
+rotate(0deg);
+
+}
+
+50%{
+
+transform:
+translate(50px,-60px)
+rotate(180deg);
+
+}
+
+100%{
+
+transform:
+translate(0,0)
+rotate(360deg);
+
+}
+
+}
+
+/*==============================
+WRAPPER
+==============================*/
+
+.wrapper{
+
+    width:100%;
+
+    max-width:1300px;
+
+}
+
+/*==============================
+FORM
+==============================*/
+
+form{
+
+    background:rgba(22,22,22,.92);
+
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(212,175,55,.12);
+
+    border-radius:28px;
+
+    padding:45px;
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:24px;
+
+    box-shadow:
+
+    0 30px 70px rgba(0,0,0,.55),
+
+    inset 0 1px rgba(255,255,255,.05);
+
+}
+
+/*==============================
+TOP TITLE
+==============================*/
+
+.form-title{
+
+    grid-column:1/-1;
+
+    text-align:center;
+
+    margin-bottom:15px;
+
+}
+
+.form-title h1{
+
+    color:white;
+
+    font-size:42px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.form-title p{
+
+    color:var(--gray);
+
+    font-size:17px;
+
+    line-height:1.7;
+
+}
+
+.form-title span{
+
+    color:var(--gold);
+
+}
+
+/*==============================
+SECTION HEADINGS
+==============================*/
+
+h3{
+
+    grid-column:1/-1;
+
+    color:white;
+
+    font-size:23px;
+
+    margin-top:18px;
+
+    padding-bottom:15px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    border-bottom:1px solid rgba(212,175,55,.25);
+
+}
+
+h3 i{
+
+    width:42px;
+
+    height:42px;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+
+    color:#111;
+
+    font-size:16px;
+
+    box-shadow:0 8px 20px rgba(212,175,55,.25);
+}
+
+/*=========================================
+        PART 2 - PREMIUM INPUTS
+==========================================*/
+
+/* Form Group */
+
+.form-group{
+
+    position:relative;
+
+    width:100%;
+
+}
+
+/* Full Width */
+
+.full{
+
+    grid-column:1/-1;
+
+}
+
+/* Icons */
+
+.form-group i{
+
+    position:absolute;
+
+    top:50%;
+
+    left:18px;
+
+    transform:translateY(-50%);
+
+    color:#d4af37;
+
+    font-size:16px;
+
+    transition:.35s;
+
+    pointer-events:none;
+
+}
+
+/* Input */
+
+input,
+select,
+textarea{
+
+    width:100%;
+
+    background:#1b1b1b;
+
+    border:1px solid rgba(212,175,55,.12);
+
+    color:white;
+
+    border-radius:16px;
+
+    padding:17px 18px 17px 52px;
+
+    outline:none;
+
+    font-size:15px;
+
+    transition:.35s;
+
+}
+
+/* Textarea */
+
+textarea{
+
+    min-height:130px;
+
+    resize:vertical;
+
+    padding-top:18px;
+
+}
+
+/* Placeholder */
+
+input::placeholder,
+textarea::placeholder{
+
+    color:#9b9b9b;
+
+}
+
+/* Select */
+
+select{
+
+    appearance:none;
+
+    cursor:pointer;
+
+}
+
+/* Date */
+
+input[type="date"]{
+
+    color:#d5d5d5;
+
+}
+
+/* Number Arrows */
+
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button{
+
+    appearance:none;
+
+}
+
+/* Autofill */
+
+input:-webkit-autofill{
+
+    -webkit-box-shadow:0 0 0 1000px #1b1b1b inset;
+
+    -webkit-text-fill-color:white;
+
+}
+
+/* Hover */
+
+input:hover,
+textarea:hover,
+select:hover{
+
+    border-color:rgba(212,175,55,.35);
+
+}
+
+/* Focus */
+
+input:focus,
+textarea:focus,
+select:focus{
+
+    border-color:#d4af37;
+
+    background:#202020;
+
+    box-shadow:
+
+    0 0 0 4px rgba(212,175,55,.08),
+
+    0 12px 30px rgba(0,0,0,.35);
+
+}
+
+/* Icon Animation */
+
+.form-group:focus-within i{
+
+    color:#ffd86b;
+
+    transform:
+
+    translateY(-50%)
+
+    scale(1.18);
+
+}
+
+/* Thin Gold Bottom */
+
+.form-group::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:0;
+
+    width:0;
+
+    height:2px;
+
+    background:
+
+    linear-gradient(90deg,#d4af37,#f6d365);
+
+    transition:.4s;
+
+    border-radius:50px;
+
+}
+
+.form-group:focus-within::after{
+
+    width:100%;
+
+}
+
+/* Readonly */
+
+input:read-only{
+
+    background:#222;
+
+}
+
+/* Required */
+
+input:required:valid,
+select:required:valid{
+
+    border-color:rgba(34,197,94,.45);
+
+}
+
+/* Invalid */
+
+input:required:invalid{
+
+    border-color:rgba(255,255,255,.12);
+
+}
+
+/* Scrollbar */
+
+textarea::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+textarea::-webkit-scrollbar-track{
+
+    background:#161616;
+
+}
+
+textarea::-webkit-scrollbar-thumb{
+
+    background:#d4af37;
+
+    border-radius:20px;
+
+}
+
+/* Loan Sections */
+
+.section-card{
+
+    grid-column:1/-1;
+
+    background:
+
+    linear-gradient(180deg,#1b1b1b,#161616);
+
+    border-radius:22px;
+
+    padding:28px;
+
+    border:1px solid rgba(255,255,255,.05);
+
+    transition:.35s;
+
+}
+
+.section-card:hover{
+
+    border-color:rgba(212,175,55,.18);
+
+    transform:translateY(-2px);
+
+}
+
+/* Two Column Grid */
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:20px;
+
+    margin-top:25px;
+
+}
+
+/* Labels (Optional if you add them later) */
+
+label{
+
+    color:#d4af37;
+
+    font-size:14px;
+
+    font-weight:500;
+
+    display:block;
+
+    margin-bottom:8px;
+
+}
+
+/* Better Dropdown */
+
+select option{
+
+    background:#1a1a1a;
+
+    color:white;
+
+}
+
+/* Better Date Picker */
+
+::-webkit-calendar-picker-indicator{
+
+    filter:invert(1);
+
+    cursor:pointer;
+
+}
+
+/* Mobile */
+
+@media(max-width:900px){
+
+.form-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.section-card{
+
+padding:22px;
+
+}
+
+}
+/*=========================================
+        PART 3 - PREMIUM FINISHING
+==========================================*/
+
+/* Form Animation */
+
+form{
+
+animation:fadeUp .8s ease;
+
+}
+
+@keyframes fadeUp{
+
+0%{
+
+opacity:0;
+
+transform:translateY(60px);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* Premium Button */
+
+button{
+
+grid-column:1/-1;
+
+height:65px;
+
+border:none;
+
+outline:none;
+
+cursor:pointer;
+
+font-size:18px;
+
+font-weight:700;
+
+letter-spacing:.8px;
+
+border-radius:18px;
+
+color:#111;
+
+background:linear-gradient(135deg,#d4af37,#f6d365,#d4af37);
+
+background-size:200%;
+
+transition:.45s;
+
+box-shadow:
+
+0 15px 35px rgba(212,175,55,.28),
+
+0 5px 15px rgba(0,0,0,.35);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+/* Shine Effect */
+
+button::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-120%;
+
+width:60%;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.55),
+
+transparent
+
+);
+
+transform:skewX(-25deg);
+
+transition:.7s;
+
+}
+
+button:hover::before{
+
+left:140%;
+
+}
+
+/* Hover */
+
+button:hover{
+
+transform:translateY(-5px);
+
+background-position:right;
+
+box-shadow:
+
+0 25px 50px rgba(212,175,55,.40),
+
+0 10px 25px rgba(0,0,0,.40);
+
+}
+
+/* Click */
+
+button:active{
+
+transform:scale(.98);
+
+}
+
+/* Better Sections */
+
+h3{
+
+position:relative;
+
+padding-left:15px;
+
+}
+
+h3::before{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+top:3px;
+
+width:4px;
+
+height:28px;
+
+background:linear-gradient(
+
+180deg,
+
+#d4af37,
+
+#f6d365
+
+);
+
+border-radius:20px;
+
+}
+
+/* Input Transition */
+
+input,
+select,
+textarea{
+
+transition:
+
+border-color .35s,
+
+box-shadow .35s,
+
+transform .35s,
+
+background .35s;
+
+}
+
+/* Slight Lift */
+
+input:hover,
+textarea:hover,
+select:hover{
+
+transform:translateY(-2px);
+
+}
+
+/* Better Placeholder */
+
+input::placeholder,
+textarea::placeholder{
+
+transition:.3s;
+
+}
+
+input:focus::placeholder,
+textarea:focus::placeholder{
+
+opacity:.4;
+
+transform:translateX(6px);
+
+}
+
+/* Better Textarea */
+
+textarea{
+
+line-height:1.8;
+
+}
+
+/* Nice Card Effect */
+
+form{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+/* Golden Border Glow */
+
+form::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:3px;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+#d4af37,
+
+#ffe08a,
+
+#d4af37,
+
+transparent
+
+);
+
+}
+
+/* Corner Glow */
+
+form::after{
+
+content:"";
+
+position:absolute;
+
+top:-120px;
+
+right:-120px;
+
+width:240px;
+
+height:240px;
+
+background:#d4af37;
+
+opacity:.04;
+
+filter:blur(90px);
+
+border-radius:50%;
+
+}
+
+/* Better Scrollbar */
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#0f0f0f;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:linear-gradient(
+
+180deg,
+
+#d4af37,
+
+#f6d365
+
+);
+
+border-radius:30px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+background:#d4af37;
+
+}
+
+/* Selection */
+
+::selection{
+
+background:#d4af37;
+
+color:black;
+
+}
+
+/* Input Glow */
+
+input:focus,
+textarea:focus,
+select:focus{
+
+box-shadow:
+
+0 0 0 3px rgba(212,175,55,.12),
+
+0 12px 35px rgba(0,0,0,.35);
+
+}
+
+/* Better Date */
+
+input[type="date"]{
+
+cursor:pointer;
+
+}
+
+/* Number Input */
+
+input[type="number"]{
+
+appearance:textfield;
+
+}
+
+/* Smooth */
+
+*{
+
+transition-property:
+
+background,
+
+border,
+
+color,
+
+box-shadow,
+
+transform;
+
+}
+
+/* Mobile */
+
+@media(max-width:900px){
+
+body{
+
+padding:30px 15px;
+
+}
+
+form{
+
+padding:28px;
+
+border-radius:22px;
+
+}
+
+button{
+
+height:58px;
+
+font-size:16px;
+
+}
+
+h3{
+
+font-size:20px;
+
+}
+
+}
+</style>
+<body>
+<div class="background">
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+</div>
+
+<div class="wrapper">
+
+<form id="myForm">
+    <div class="form-title">
+
+<h1>
+Apply for Your <span>Dream Loan</span>
+</h1>
+
+<p>
+Complete the application below. Our finance specialists will review your request and contact you shortly.
+</p>
+
+</div>
+
+    <h3><i class="fa-solid fa-user-tie"></i> Employee Details</h3>
+
+    <input type="text" id="employee_name" placeholder="Employee Name" required>
+
+    <input type="text" id="employee_id" placeholder="Employee ID" required>
+
+
+    <h3><i class="fa-solid fa-id-card"></i> Applicant Details</h3>
+
+    <input type="text" id="full_name" placeholder="Applicant Full Name" required>
+
+    <input type="text" id="father_name" placeholder="Father Name">
+
+    <select id="gender" required>
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+    </select>
+
+    <input type="date" id="dob">
+
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+
+    <input type="email" id="email" placeholder="Email Address" required>
+
+    <input type="text" id="aadhaar" placeholder="Aadhaar Number">
+
+    <input type="text" id="pan" placeholder="PAN Number">
+
+
+    <h3><i class="fa-solid fa-location-dot"></i> Address Details</h3>
+    <textarea id="address" placeholder="Address"></textarea>
+
+    <input type="text" id="city" placeholder="City">
+
+    <input type="text" id="state" placeholder="State">
+
+    <input type="text" id="pincode" placeholder="Pincode">
+
+
+    <h3><i class="fa-solid fa-briefcase"></i> Employment Details</h3>
+
+    <input type="text" id="occupation" placeholder="Occupation">
+
+    <input type="number" id="monthly_income" placeholder="Monthly Income">
+
+
+    <h3><i class="fa-solid fa-building-columns"></i> Loan Details</h3>
+
+    <select id="loan_type" required>
+        <option value="">Select Loan Type</option>
+        <option>Home Loan</option>
+        <option>Personal Loan</option>
+        <option>Car Loan</option>
+        <option>Education Loan</option>
+        <option>Business Loan</option>
+        <option>Gold Loan</option>
+    </select>
+
+    <input type="number" id="loan_amount" placeholder="Loan Amount">
+
+    <input type="number" id="loan_tenure" placeholder="Loan Tenure (Months)">
+
+    <input type="number" step="0.01" id="interest_rate" placeholder="Interest Rate (%)">
+
+
+    <h3><i class="fa-solid fa-wallet"></i> Payment Details</h3>
+
+    <select id="payment_mode">
+        <option value="">Select Payment Mode</option>
+        <option>Cash</option>
+        <option>UPI</option>
+        <option>Bank Transfer</option>
+        <option>Cheque</option>
+    </select>
+
+    <textarea id="remarks" placeholder="Remarks"></textarea>
+
+    <button type="submit">Submit Application</button>
+
+</form>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

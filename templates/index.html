@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RiseFine Finance</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"> -->
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header>
+
+<div class="container nav-container">
+
+<div class="logo">
+    
+
+    <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="Hero">
+
+<h2>RiseFine</h2>
+
+</div>
+
+<nav>
+
+<ul>
+
+<li><a href="#">Home</a></li>
+
+<li><a href="{{ url_for('about') }}">About</a></li>
+
+<li><a href="{{ url_for('services') }}">Services</a></li>
+
+<li><a href="{{ url_for('loans') }}">Loans</a></li>
+
+<li><a href="{{ url_for('contact') }}">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<a href="{{ url_for('apply') }}" class="btn">Apply Now</a>
+
+<div class="menu-btn">
+
+<i class="fa-solid fa-bars"></i>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="container hero-container">
+
+<div class="hero-text">
+
+<h5>WELCOME TO RISEFINE</h5>
+
+<h1>
+
+Your Trusted <span>Financial</span><br>
+
+Partner For Every Dream
+
+</h1>
+
+<p>
+
+Helping individuals and businesses achieve financial success through personalized loan solutions and expert guidance.
+
+</p>
+
+<div class="hero-buttons">
+
+<a href="{{ url_for('getstarted') }}" class="btn">Get Started</a>
+
+<a href="#" class="btn-outline">Learn More</a>
+
+</div>
+
+<div class="hero-features">
+
+<div>
+
+<i class="fa-solid fa-circle-check"></i>
+
+Easy Documentation
+
+</div>
+
+<div>
+
+<i class="fa-solid fa-circle-check"></i>
+
+Fast Approval
+
+</div>
+
+<div>
+
+<i class="fa-solid fa-circle-check"></i>
+
+Low Interest
+
+</div>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img src="{{ url_for('static', filename='images/hero.png') }}" alt="Hero">
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- NEXT PART STARTS HERE -->
+
+<!-- ================= WHY CHOOSE US ================= -->
+ <section class="why-choose">
+
+    <div class="container why-container">
+
+        <div class="why-left">
+
+            <span class="section-tag">WHY CHOOSE US</span>
+
+            <h2>Your Trusted Financial Partner</h2>
+
+            <p>
+                We simplify financial solutions with transparency, quick approvals,
+                and personalized guidance. Our mission is to help every customer
+                achieve their dreams without unnecessary delays.
+            </p>
+
+            <img src="{{ url_for('static', filename='images/why.png') }}" alt="Why Choose Us">
+
+        </div>
+
+        <div class="why-right">
+
+            <div class="why-card">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+                <div>
+
+                    <h3>Trusted Advisors</h3>
+
+                    <p>
+                        Expert professionals who guide you through every step of your financial journey.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="why-card">
+
+                <i class="fa-solid fa-bolt"></i>
+
+                <div>
+
+                    <h3>Quick Approval</h3>
+
+                    <p>
+                        Fast loan processing with minimal documentation.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="why-card">
+
+                <i class="fa-solid fa-percent"></i>
+
+                <div>
+
+                    <h3>Competitive Interest</h3>
+
+                    <p>
+                        Affordable loan options with flexible repayment plans.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="why-card">
+
+                <i class="fa-solid fa-headset"></i>
+
+                <div>
+
+                    <h3>24/7 Support</h3>
+
+                    <p>
+                        Friendly customer support whenever you need assistance.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WORK PROCESS ================= -->
+
+<section class="process">
+
+<div class="container">
+
+<span class="section-tag">OUR PROCESS</span>
+
+<h2 class="section-title">
+
+Simple Steps to Get Your Loan
+
+</h2>
+
+<div class="process-grid">
+
+<div class="process-card">
+
+<div class="number">01</div>
+
+<i class="fa-solid fa-file-signature"></i>
+
+<h3>Submit Application</h3>
+
+<p>
+Fill in your loan application with the required details.
+</p>
+
+</div>
+
+<div class="process-card">
+
+<div class="number">02</div>
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+<h3>Verification</h3>
+
+<p>
+Our experts verify your documents and eligibility.
+</p>
+
+</div>
+
+<div class="process-card">
+
+<div class="number">03</div>
+
+<i class="fa-solid fa-circle-check"></i>
+
+<h3>Approval</h3>
+
+<p>
+Receive quick approval from our experienced team.
+</p>
+
+</div>
+
+<div class="process-card">
+
+<div class="number">04</div>
+
+<i class="fa-solid fa-money-bill-wave"></i>
+
+<h3>Loan Disbursement</h3>
+
+<p>
+Funds are transferred directly to your account.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= CALL TO ACTION ================= -->
+
+<section class="cta">
+
+<div class="container cta-container">
+
+<div class="cta-text">
+
+<h2>
+
+Ready to Grow Your Financial Future?
+
+</h2>
+
+<p>
+
+Let's discuss the right financial solution for you. Our experts are here to help.
+
+</p>
+
+<a href="{{ url_for('contact') }}" class="btn">
+
+Contact Us
+
+</a>
+
+</div>
+
+<div class="cta-image">
+
+<img src="{{ url_for('static', filename='images/career.jpg') }}" alt="Banner">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-box">
+      <h2>RiseFine</h2>
+      <p>
+        Helping families and businesses achieve financial success with trusted loan solutions.
+      </p>
+    </div>
+
+
+<nav>
+    <div class="footer-box">
+      <h3>Our Services</h3>
+      <a href="#">Home Loan</a>
+      <a href="#">Business Loan</a>
+      <a href="#">Mortgage Loan</a>
+      <a href="#">Personal Loan</a>
+    </div>
+    </nav>
+
+    <div class="footer-box">
+      <h3>Follow Us</h3>
+      <div class="social">
+        <a href="#">Facebook</a>
+        <a href="https://www.instagram.com/risefine_credit?igsh=bGZkdTNhb2ZrbGk3">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 RiseFine. All Rights Reserved.
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

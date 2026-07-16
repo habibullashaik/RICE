@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Loan Services</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:
+radial-gradient(circle at top,#232323 0%,#0a0a0a 70%);
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:80px 30px;
+
+overflow-x:hidden;
+
+}
+
+/* Decorative Glow */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:-250px;
+left:-250px;
+
+width:500px;
+height:500px;
+
+background:#d4af37;
+
+opacity:.08;
+
+filter:blur(120px);
+
+border-radius:50%;
+
+}
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+bottom:-250px;
+right:-250px;
+
+width:550px;
+height:550px;
+
+background:#f4d06f;
+
+opacity:.05;
+
+filter:blur(150px);
+
+border-radius:50%;
+
+}
+
+.loan-section{
+
+width:100%;
+
+position:relative;
+
+z-index:10;
+
+}
+
+.container{
+
+max-width:1450px;
+
+margin:auto;
+
+text-align:center;
+
+}
+
+/* Small Heading */
+
+.section-tag{
+
+display:inline-block;
+
+padding:10px 25px;
+
+border:1px solid rgba(212,175,55,.4);
+
+background:rgba(212,175,55,.08);
+
+color:#D4AF37;
+
+font-size:13px;
+
+font-weight:600;
+
+letter-spacing:3px;
+
+border-radius:50px;
+
+margin-bottom:22px;
+
+text-transform:uppercase;
+
+}
+
+/* Heading */
+
+.section-title{
+
+font-size:56px;
+
+font-weight:700;
+
+color:white;
+
+margin-bottom:15px;
+
+line-height:1.2;
+
+}
+
+.section-title span{
+
+color:#D4AF37;
+
+}
+
+.section-sub{
+
+font-size:18px;
+
+color:#A7A7A7;
+
+max-width:750px;
+
+margin:auto;
+
+line-height:1.8;
+
+margin-bottom:70px;
+
+}
+
+/* Grid */
+
+.loan-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(360px,1fr));
+
+gap:35px;
+
+}
+
+/* Link */
+
+.loan-link{
+
+text-decoration:none;
+
+}
+
+/* Card */
+
+.loan-card{
+
+background:#171717;
+
+border:1px solid rgba(255,255,255,.05);
+
+border-radius:25px;
+
+padding:45px 35px;
+
+transition:.45s;
+
+position:relative;
+
+overflow:hidden;
+
+box-shadow:
+
+0 12px 30px rgba(0,0,0,.35);
+
+height:100%;
+
+}
+
+/* Gold Line */
+
+.loan-card::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:0;
+
+height:5px;
+
+width:100%;
+
+background:linear-gradient(90deg,#D4AF37,#FFD86B);
+
+transform:scaleX(0);
+
+transition:.4s;
+
+transform-origin:left;
+
+}
+
+.loan-card:hover::before{
+
+transform:scaleX(1);
+
+}
+
+/* Hover */
+
+.loan-card:hover{
+
+transform:translateY(-12px);
+
+border:1px solid rgba(212,175,55,.4);
+
+box-shadow:
+
+0 30px 60px rgba(0,0,0,.45),
+
+0 0 25px rgba(212,175,55,.18);
+
+}
+
+/* Icon Circle */
+
+.loan-card i{
+
+width:95px;
+
+height:95px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+margin:auto;
+
+border-radius:50%;
+
+background:
+
+linear-gradient(135deg,#D4AF37,#F4D06F);
+
+color:#111;
+
+font-size:42px;
+
+margin-bottom:28px;
+
+transition:.4s;
+
+}
+
+.loan-card:hover i{
+
+transform:rotate(-8deg) scale(1.08);
+
+}
+
+/* Title */
+
+.loan-card h3{
+
+font-size:30px;
+
+font-weight:700;
+
+color:white;
+
+margin-bottom:18px;
+
+}
+
+/* Description */
+
+.loan-card p{
+
+color:#BDBDBD;
+
+font-size:16px;
+
+line-height:1.8;
+
+margin-bottom:28px;
+
+}
+
+/* Feature List */
+
+.features{
+
+text-align:left;
+
+margin-bottom:35px;
+
+}
+
+.features li{
+
+list-style:none;
+
+margin:15px 0;
+
+color:#ECECEC;
+
+display:flex;
+
+align-items:center;
+
+font-size:15px;
+
+}
+
+.features li i{
+
+width:26px;
+
+height:26px;
+
+font-size:12px;
+
+background:#D4AF37;
+
+color:black;
+
+margin-right:14px;
+
+}
+
+/* Button */
+
+.apply-btn{
+
+display:inline-block;
+
+padding:15px 38px;
+
+border-radius:50px;
+
+font-weight:700;
+
+letter-spacing:.5px;
+
+background:
+
+linear-gradient(135deg,#D4AF37,#F4D06F);
+
+color:#111;
+
+transition:.35s;
+
+box-shadow:
+
+0 12px 25px rgba(212,175,55,.25);
+
+}
+
+.loan-card:hover .apply-btn{
+
+transform:translateY(-3px);
+
+box-shadow:
+
+0 15px 35px rgba(212,175,55,.4);
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.section-title{
+
+font-size:38px;
+
+}
+
+.loan-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<section class="loan-section">
+
+<div class="container">
+
+<span class="section-tag">LOANS FOR EVERY NEED</span>
+
+<h2 class="section-title">
+Choose Your <span>Perfect Loan</span>
+</h2>
+
+<p class="section-sub">
+Whether you're buying your dream home, growing your business, or covering personal expenses, we provide fast approvals, competitive interest rates, and a seamless loan experience tailored to your financial goals.
+</p>
+
+<div class="loan-grid">
+
+<a href="{{ url_for('homeloan') }}" class="loan-link">
+
+<div class="loan-card">
+
+<i class="fa-solid fa-house"></i>
+
+<h3>Home Loan</h3>
+
+<p>
+Own your dream home with affordable EMIs, flexible repayment options and
+competitive interest rates.
+</p>
+
+<ul class="features">
+
+<li><i class="fa-solid fa-circle-check"></i> Interest Starts from 8.25%</li>
+
+<li><i class="fa-solid fa-circle-check"></i> Up to ₹5 Crore Loan</li>
+
+<li><i class="fa-solid fa-circle-check"></i> Instant Eligibility Check</li>
+
+<li><i class="fa-solid fa-circle-check"></i> Flexible EMI Plans</li>
+
+</ul>
+
+<span class="apply-btn">
+Apply Now
+</span>
+
+</div>
+
+</a>
+<a href="{{ url_for('personalloan') }}" class="loan-link">
+
+    <div class="loan-card">
+
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+
+        <h3>Personal Loan</h3>
+
+        <p>
+            Meet your personal financial goals with quick approvals and minimal
+            documentation.
+        </p>
+
+        <ul class="features">
+
+            <li><i class="fa-solid fa-circle-check"></i> Up to ₹40 Lakhs</li>
+
+            <li><i class="fa-solid fa-circle-check"></i> No Collateral Required</li>
+
+            <li><i class="fa-solid fa-circle-check"></i> Approval within 24 Hours</li>
+
+            <li><i class="fa-solid fa-circle-check"></i> Flexible Tenure</li>
+
+        </ul>
+
+        <span class="apply-btn">
+            Apply Now
+        </span>
+
+    </div>
+
+</a>
+<a href="{{ url_for('businessloan') }}" class="loan-link">
+
+    <div class="loan-card">
+
+        <i class="fa-solid fa-briefcase"></i>
+
+        <h3>Business Loan</h3>
+
+        <p>
+            Grow your business with tailored financing solutions for startups and SMEs.
+        </p>
+
+        <ul class="features">
+
+            <li><i class="fa-solid fa-circle-check"></i> Up to ₹2 Crore</li>
+
+            <li><i class="fa-solid fa-circle-check"></i> Low Processing Fee</li>
+
+            <li><i class="fa-solid fa-circle-check"></i> Quick Approval</li>
+
+            <li><i class="fa-solid fa-circle-check"></i> Flexible Repayment</li>
+
+        </ul>
+
+        <span class="apply-btn">
+            Apply Now
+        </span>
+
+    </div>
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<section class="services">
+
+    <div class="container">
+
+        <span class="section-tag">OUR SERVICES</span>
+
+        <h2 class="section-title">Financial Services We Offer</h2>
+
+        <div class="service-grid">
+
+            <div class="service-box">
+
+                <img src="{{ url_for('static', filename='images/home.jpeg') }}" alt="">
+
+                <h3>Home Loan</h3>
+
+                <p>
+                    Finance your dream home with flexible loan options.
+                </p>
+
+                <a href="#">Read More →</a>
+
+            </div>
+
+            <div class="service-box">
+
+                <img src="{{ url_for('static', filename='images/business.png') }}" alt="business">
+
+                <h3>Business Loan</h3>
+
+                <p>
+                    Expand your business with customized funding solutions.
+                </p>
+
+                <a href="#">Read More →</a>
+
+            </div>
+
+            <div class="service-box">
+
+                <img src="{{ url_for('static', filename='images/mortage.png') }}" alt="">
+
+                <h3>Mortgage Loan</h3>
+
+                <p>
+                    Secure loans against property with attractive interest rates.
+                </p>
+
+                <a href="#">Read More →</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+</body>
+
+
+
+</html>

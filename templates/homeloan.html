@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<section class="loan-details" id="home-loan">
+
+    <div class="container">
+
+        <span class="section-tag">HOME LOAN</span>
+
+        <h2>Make Your Dream Home a Reality</h2>
+
+        <p>
+            At <strong>RiseFine</strong>, we understand that owning a home is one of life's
+            biggest milestones. Our Home Loan solutions are designed to help you purchase,
+            construct, renovate, or expand your dream home with affordable interest rates,
+            flexible repayment options, and a quick approval process.
+        </p>
+
+        <div class="loan-features">
+
+            <div class="feature-box">
+                <h3>✔ Loan Amount</h3>
+                <p>Get financing based on your eligibility and financial profile.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>✔ Low Interest Rates</h3>
+                <p>Competitive interest rates to make your home loan affordable.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>✔ Flexible Repayment</h3>
+                <p>Choose convenient repayment tenures that suit your budget.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>✔ Fast Approval</h3>
+                <p>Quick document verification and speedy loan processing.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>✔ Minimal Documentation</h3>
+                <p>Simple documentation process for a hassle-free experience.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>✔ Dedicated Support</h3>
+                <p>Our loan experts guide you throughout the entire application process.</p>
+            </div>
+
+        </div>
+
+        <h3>Eligibility</h3>
+
+        <ul>
+            <li>✔ Indian Resident</li>
+            <li>✔ Age between 21 and 65 years</li>
+            <li>✔ Salaried or Self-Employed Individuals</li>
+            <li>✔ Stable Income Source</li>
+            <li>✔ Good Credit History</li>
+        </ul>
+
+        <h3>Documents Required</h3>
+
+        <ul>
+            <li>✔ Aadhaar Card</li>
+            <li>✔ PAN Card</li>
+            <li>✔ Passport Size Photograph</li>
+            <li>✔ Address Proof</li>
+            <li>✔ Income Proof / Salary Slips</li>
+            <li>✔ Bank Statements</li>
+        </ul>
+
+        <a href="{{ url_for('apply') }}" class="btn">Apply for Home Loan</a>
+
+    </div>
+
+</section>
+</body>
+</html>
